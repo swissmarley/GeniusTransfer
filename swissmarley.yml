@@ -1,0 +1,11 @@
+# Swissmarley Store listing (https://swissmarley-store.vercel.app). Every key is optional.
+name: GeniusTransfer
+tagline: Move files between iPhone, Android and computers on your local network. No internet, no server.
+category: utilities
+icon: app/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_512.png
+developer: Swissmarley
+license: MIT
+# Release files already follow the store's naming conventions:
+#   GeniusTransfer-<v>-android.apk, -macos-universal.dmg, -windows-x64.exe,
+#   -linux-amd64.deb, -linux-arm64.deb. The unsigned .ipa is never hosted (iOS needs an
+#   App Store or TestFlight link under store_links).
