@@ -22,3 +22,8 @@ local.properties
 Pods/
 *.xcuserstate
 xcuserdata/
+
+# Signing material (docs/MACOS-SIGNING.md): never commit certificates or API keys
+*.p12
+*.p8
+*.cer

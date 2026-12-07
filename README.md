@@ -47,10 +47,10 @@ app again to keep using it.
 macOS 12 or later, Apple silicon and Intel. Open the disk image and drag
 GeniusTransfer to Applications, then launch it from there.
 
-The app is signed for local use and is not notarized. If macOS blocks the
-first launch, allow it in System Settings › Privacy & Security › Open
-Anyway. The first time another device connects, allow incoming connections
-when macOS asks.
+The app is signed with an Apple Developer ID and notarized by Apple, so it
+opens without a warning and there is nothing to allow in System Settings ›
+Privacy & Security. The first time another device connects, allow incoming
+connections when macOS asks.
 
 ### Windows
 
@@ -211,8 +211,25 @@ tool/macos_build.sh
 ```
 
 The app is `app/build/macos/Build/Products/Release/GeniusTransfer.app`.
-On another Mac, Gatekeeper blocks an ad-hoc signed app the first time:
-open it, then allow it under System Settings › Privacy & Security.
+It is signed for this Mac only. On another Mac, Gatekeeper blocks an
+ad-hoc signed app the first time: open it, then allow it under System
+Settings › Privacy & Security.
+
+To build the disk image that the releases ship (signed with a Developer ID,
+hardened runtime, notarized, stapled and checked like Gatekeeper does):
+
+```bash
+tool/macos_release.sh
+```
+
+It needs a *Developer ID Application* certificate in your login keychain
+and notarization credentials (`NOTARY_PROFILE`, an App Store Connect API
+key or an Apple ID); the one-time setup is in
+[docs/MACOS-SIGNING.md](docs/MACOS-SIGNING.md). The disk image lands in
+`build/macos-release/`. `--ad-hoc` makes a try-run build without a
+certificate that only runs on your Mac. Tagged releases run the same
+script in GitHub Actions with the repository secrets, and fail, naming the
+missing secret, instead of publishing an app that macOS would block.
 
 ### Windows
 
