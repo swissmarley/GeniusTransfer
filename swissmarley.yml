@@ -9,3 +9,5 @@ license: MIT
 #   GeniusTransfer-<v>-android.apk, -macos-universal.dmg, -windows-x64.exe,
 #   -linux-amd64.deb, -linux-arm64.deb. The unsigned .ipa is never hosted (iOS needs an
 #   App Store or TestFlight link under store_links).
+macos:
+  notarized: true # the .dmg is Developer ID signed, notarized and stapled by the release workflow (docs/MACOS-SIGNING.md)

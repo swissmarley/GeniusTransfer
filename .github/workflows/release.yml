@@ -2,9 +2,18 @@ name: Release
 
 # Push a tag such as 1.0.0 to build every platform and attach the files to a
 # draft GitHub release. The tag must match the version in app/pubspec.yaml.
-# Builds are unsigned or ad-hoc signed, like release 0.1.0: Android is signed
-# for sideloading, the IPA must be signed by a sideloader, the Mac app is not
-# notarized, and the Windows installer is not code-signed.
+# The Mac app is signed with an Apple Developer ID, notarized by Apple and
+# stapled, so it opens without a warning (tool/macos_release.sh,
+# docs/MACOS-SIGNING.md). A missing signing secret fails the macos job and
+# names the secret: no release is published with a Mac app that would be
+# blocked. The other platforms keep their earlier signing: Android is signed
+# for sideloading, the IPA must be signed by a sideloader, and the Windows
+# installer is not code-signed.
+#
+# Repository secrets for the Mac app: CSC_LINK and CSC_KEY_PASSWORD (the
+# Developer ID Application certificate as a base64 .p12, and its password),
+# plus APPLE_API_KEY, APPLE_API_KEY_ID and APPLE_API_ISSUER (an App Store
+# Connect API key) or APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD and APPLE_TEAM_ID.
 on:
   push:
     tags: ['[0-9]+.[0-9]+.[0-9]+']
@@ -103,6 +112,8 @@ jobs:
   macos:
     needs: check
     runs-on: macos-latest
+    # Notarizing the app and the disk image takes a few minutes each, sometimes much longer.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -111,28 +122,47 @@ jobs:
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-      - name: Build without the maintainer's signing team
-        working-directory: app
+      - name: Prepare macOS signing
+        # Imports the Developer ID certificate into a temporary keychain (removed in the last step of this job) and
+        # stops, naming the secret, when one is missing.
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          # The project is set up for a paid team; CI has no certificate, so
-          # build ad-hoc signed, like release 0.1.0.
-          pbx=macos/Runner.xcodeproj/project.pbxproj
-          sed -i '' '/DEVELOPMENT_TEAM = /d' "$pbx"
-          sed -i '' 's/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual;/' "$pbx"
-          sed -i '' 's/CODE_SIGN_IDENTITY = "[^"]*";/CODE_SIGN_IDENTITY = "-";/' "$pbx"
-          flutter build macos --release
-          codesign --force --deep --sign - build/macos/Build/Products/Release/GeniusTransfer.app
-      - name: Disk image
+          for name in CSC_LINK CSC_KEY_PASSWORD APPLE_API_KEY APPLE_API_KEY_ID APPLE_API_ISSUER APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
+            if [ -z "${!name}" ]; then unset "$name"; fi
+          done
+          scripts/macos/ci-keychain.sh check
+          scripts/macos/ci-keychain.sh import
+      - name: Build, sign, notarize and verify the Mac app
+        # Builds the app, signs it with the hardened runtime, notarizes and staples it, then does the same for the
+        # disk image and checks the image like Gatekeeper does. APPLE_API_KEY is deliberately not mapped here: the
+        # step above turned it into the path of the key file.
+        env:
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          mkdir dmg
-          cp -R app/build/macos/Build/Products/Release/GeniusTransfer.app dmg/
-          ln -s /Applications dmg/Applications
-          hdiutil create -volname GeniusTransfer -srcfolder dmg -ov -format UDZO \
-            "GeniusTransfer-${TAG}-macos-universal.dmg"
+          for name in APPLE_API_KEY_ID APPLE_API_ISSUER APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
+            if [ -z "${!name}" ]; then unset "$name"; fi
+          done
+          tool/macos_release.sh
       - uses: actions/upload-artifact@v4
         with:
           name: macos
-          path: GeniusTransfer-*-macos-universal.dmg
+          path: build/macos-release/GeniusTransfer-*-macos-universal.dmg
+          if-no-files-found: error
+      - name: Remove the signing keychain
+        if: always()
+        run: scripts/macos/ci-keychain.sh cleanup
 
   ios:
     needs: check
@@ -202,4 +232,4 @@ jobs:
         run: |
           gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" \
             --draft --verify-tag --title "GeniusTransfer $TAG" \
-            --notes "Builds for Android, iPhone and iPad (unsigned), Mac, Windows, and Debian (AMD64 and ARM64). See the README for install steps."
+            --notes "Builds for Android, iPhone and iPad (unsigned), Mac (signed with an Apple Developer ID and notarized, it opens without a warning), Windows, and Debian (AMD64 and ARM64). See the README for install steps."
