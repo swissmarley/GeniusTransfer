@@ -1,0 +1,24 @@
+Invia foto, video e file tra il tuo telefono Android, l'iPhone e il computer, direttamente tramite il Wi-Fi. Non serve una connessione a internet. Niente passa dal cloud.
+
+Solo un dispositivo ha bisogno di GeniusTransfer. L'altro inquadra un codice QR con la fotocamera (oppure digita un breve indirizzo) e usa il suo browser. Nessuna seconda app da installare, nessun account da creare, nessun cavo.
+
+COME FUNZIONA
+• Per inviare: scegli foto, video o file, tocca "Show the code" e fai inquadrare il codice all'altro dispositivo. Si apre una pagina nel suo browser e i file si scaricano.
+• Per ricevere: tocca "Receive files", fai inquadrare il codice all'altro dispositivo e lascia che scelga i file. Vedi chi vuole inviare cosa e tocchi Accept o Decline prima che venga salvato qualsiasi cosa.
+
+PERCHÉ TI PIACERÀ
+• Funziona offline: basta una rete a cui sono collegati entrambi i dispositivi.
+• Privato per progetto: i file vanno direttamente da un dispositivo all'altro e non vengono mai caricati su un server. Nessun account, nessuna pubblicità, nessun tracciamento.
+• Funziona con qualsiasi dispositivo dotato di browser: iPhone, Android, Mac, Windows e Linux.
+• Foto e video vengono inviati come file originali, senza ricompressione.
+• Condividi da altre app: seleziona i file in Foto o File, tocca Condividi, poi GeniusTransfer.
+• Nessun Wi-Fi nei paraggi? Su Android l'app può creare un hotspot temporaneo, e l'altro telefono si collega inquadrando un codice. Internet non viene usato.
+• Protezione opzionale: richiedi un PIN di 4 cifre e attiva HTTPS per cifrare i trasferimenti sulla rete.
+• Scegli tu dove salvare i file ricevuti. Di default le foto vanno in Pictures, i video in Movies e tutto il resto in Download, dentro una cartella GeniusTransfer.
+
+DA SAPERE
+• Tieni GeniusTransfer aperto finché il trasferimento non è terminato. La condivisione si ferma da sola dopo 30 minuti senza attività.
+• I due dispositivi devono essere sulla stessa rete. Il Wi-Fi di ospiti, hotel e bar spesso impedisce ai dispositivi di vedersi: in quel caso usa l'opzione hotspot.
+• Con HTTPS attivo, il browser dell'altro dispositivo avvisa una volta che la connessione non è privata, perché il certificato è generato dal tuo telefono. È normale.
+• Autorizzazioni: Notifiche (per mostrare un pulsante Stop durante la condivisione); Dispositivi nelle vicinanze su Android 13 e successivi, oppure Posizione su Android da 8 a 12 (solo per creare l'hotspot, mai per tracciarti).
+• Richiede Android 8.0 o successivo. L'app è in inglese.
