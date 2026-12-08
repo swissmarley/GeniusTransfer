@@ -27,3 +27,8 @@ xcuserdata/
 *.p12
 *.p8
 *.cer
+
+# Play Store: upload key and the bundles built with it (play-store/README.md)
+app/android/key.properties
+play-store/signing/
+play-store/release/

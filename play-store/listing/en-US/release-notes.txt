@@ -1,0 +1,6 @@
+First internal test build of GeniusTransfer for Android.
+• Send and receive files with any device that has a web browser
+• Connect with a QR code or a short address
+• Works offline; optional PIN and HTTPS
+• Creates its own hotspot when there is no shared Wi-Fi
+Please try sending and receiving with an iPhone, a Mac or PC and another Android phone, and report problems at https://github.com/swissmarley/GeniusTransfer/issues

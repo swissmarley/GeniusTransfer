@@ -1,0 +1,24 @@
+Send photos, videos and files between your Android phone, iPhone and computer, directly over your Wi-Fi. No internet connection needed. Nothing goes through the cloud.
+
+Only one device needs GeniusTransfer. The other device scans a QR code with its camera (or types a short address) and uses its web browser. No second app to install, no account to create, no cable.
+
+HOW IT WORKS
+• To send: pick photos, videos or files, tap "Show the code" and scan it with the other device. It opens a page in its browser and downloads the files.
+• To receive: tap "Receive files", scan the code with the other device and let it choose the files. You see who wants to send what, and you tap Accept or Decline before anything is saved.
+
+WHY YOU WILL LIKE IT
+• Works offline: all you need is a network both devices are connected to.
+• Private by design: files go straight from one device to the other and are never uploaded to a server. No accounts, no ads, no tracking.
+• Works with any device that has a web browser: iPhone, Android, Mac, Windows and Linux.
+• Photos and videos are sent as the original files, without recompression.
+• Share from other apps: select files in Photos or Files, tap Share, then GeniusTransfer.
+• No Wi-Fi around? The app can create its own temporary hotspot on Android, and the other phone joins it by scanning a code. No internet is used.
+• Optional protection: ask for a 4-digit PIN, and turn on HTTPS to encrypt transfers on the network.
+• You choose where received files are saved. By default, photos go to Pictures, videos to Movies and everything else to Download, in a GeniusTransfer folder.
+
+GOOD TO KNOW
+• Keep GeniusTransfer open until the transfer is finished. Sharing stops by itself after 30 minutes without activity.
+• Both devices must be on the same network. Guest, hotel and café Wi-Fi often stop devices from seeing each other; in that case use the hotspot option.
+• With HTTPS on, the other browser warns once that the connection is not private, because the certificate is made by your phone. This is expected.
+• Permissions: Notifications (to show a Stop button while sharing); Nearby devices on Android 13 and later, or Location on Android 8 to 12 (only to create the hotspot, never to track you).
+• Requires Android 8.0 or later. The app is in English.
